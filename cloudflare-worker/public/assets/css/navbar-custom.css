@@ -1,0 +1,145 @@
+body {
+    background-color: #cfffca;
+    background-image: radial-gradient(#d1d1d1 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+
+    font-family: "Inter", sans-serif;
+    color: #333;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.display-3 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #90ee90 !important;
+    border-bottom: 3px solid #90ee90;
+    padding-bottom: 5px;
+    transform: translateY(-2px);
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #ffffff !important;
+    border-bottom: 3px solid #ffffff;
+    padding-bottom: 5px;
+}
+
+.navbar-brand img {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 0 0px transparent);
+}
+
+.navbar-brand:hover img {
+    transform: scale(1.1) rotate(-2deg);
+    filter: drop-shadow(0 0 8px rgba(144, 238, 144, 0.6));
+}
+
+.navbar-brand:active img {
+    transform: scale(0.95);
+}
+
+.card {
+    border: none !important;
+    border-radius: 12px !important;
+    background-color: #ffffff !important;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.table-hover tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(144, 238, 144, 0.2) !important;
+    cursor: pointer;
+}
+
+table td {
+    font-family: "Inter", sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.btn-custom-green {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    color: white !important;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-custom-green:hover {
+    background-color: #90ee90 !important;
+    border-color: #90ee90 !important;
+    color: #000 !important;
+    transform: scale(1.05);
+}
+
+.pagination .page-link {
+    color: #28a745;
+    border: none;
+    margin: 0 3px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #28a745 !important;
+    color: white !important;
+}
+
+.text-separator {
+    color: rgba(255, 255, 255, 0.5) !important;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.fs-4 {
+    color: #198754 !important;
+    font-weight: bold;
+    font-family: "Poppins", sans-serif;
+}
+
+.pagination {
+    margin-left: 30px !important;
+}
+
+.page-link {
+    margin-left: 5px;
+    color: #28a745;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.page-link:hover {
+    background-color: #90ee90 !important;
+    color: #000 !important;
+}
+
+.page-item.active .page-link {
+    background-color: #28a745 !important;
+    color: white !important;
+    margin-left: 5px;
+}

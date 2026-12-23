@@ -1,0 +1,33 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.key
+auth.json
+
+# Dependencies & Build
+node_modules/
+vendor/
+public/build/
+public/hot
+public/storage
+.wrangler/
+
+# Logs & Caches
+*.log
+.phpunit.result.cache
+.phpunit.cache/
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/logs/*
+!storage/logs/.gitignore
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.fleet/
+.nova/
+.zed/
