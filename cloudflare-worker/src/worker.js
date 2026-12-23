@@ -333,7 +333,12 @@ export default {
 
     try {
       // Static assets fallback when routed to worker
-      if (env.ASSETS && (path.startsWith("/assets/") || path === "/favicon.ico")) {
+      if (env.ASSETS && (path.startsWith("/assets/") || path === "/favicon.ico" || path === "/favicon.png")) {
+        if (path === "/favicon.ico") {
+          const favUrl = new URL(request.url);
+          favUrl.pathname = "/favicon.png";
+          return env.ASSETS.fetch(new Request(favUrl.toString(), request));
+        }
         return env.ASSETS.fetch(request);
       }
 
@@ -366,12 +371,12 @@ export default {
         const adminCountRow = await env.DB.prepare(
           "SELECT COUNT(*) AS cnt FROM users WHERE LOWER(role) = 'admin'",
         ).first();
-        const showRegisterLink = Number(adminCountRow?.cnt || 0) === 0;
+        const isFirstSetup = Number(adminCountRow?.cnt || 0) === 0;
         const flash = session.flash || {};
         if (!isHead && session.id && Object.keys(flash).length > 0) {
           ctx.waitUntil(consumeFlash(session.id, env.DB));
         }
-        return htmlResponse(renderLogin(flash, showRegisterLink), 200, isHead);
+        return htmlResponse(renderLogin(flash, isFirstSetup), 200, isHead);
       }
 
       if (path === "/login" && method === "POST") {
@@ -431,7 +436,7 @@ export default {
         return redirect("/login", buildClearSessionCookie(request));
       }
 
-      // Register (allowed when 0 admin accounts exist for initial setup, OR when logged in as admin)
+      // Register (accessible when logged out or when logged in as admin)
       if (path === "/register" && (isGet || method === "POST")) {
         const [countRow, adminCountRow] = await Promise.all([
           env.DB.prepare("SELECT COUNT(*) AS cnt FROM users").first(),
@@ -440,13 +445,8 @@ export default {
         const total = Number(countRow?.cnt || 0);
         const adminTotal = Number(adminCountRow?.cnt || 0);
         const isAdmin = String(session.user?.role || "").toLowerCase() === "admin";
-        if (adminTotal > 0 && !isAdmin) {
-          if (session.user) {
-            return redirect("/cashier-dashboard");
-          }
-          return flashRedirect(request, env, session, "/login", {
-            error: "Please sign in as an Admin to manage user accounts.",
-          });
+        if (session.user && !isAdmin) {
+          return redirect("/cashier-dashboard");
         }
 
         if (isGet) {

@@ -40,7 +40,10 @@ function getInitials(name) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+const FAVICON_TAGS = `<link rel="icon" type="image/png" href="/favicon.png?v=2" /><link rel="shortcut icon" type="image/png" href="/favicon.png?v=2" /><link rel="apple-touch-icon" href="/favicon.png?v=2" />`;
+
 const POS_THEME_HEAD = `
+${FAVICON_TAGS}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
@@ -896,6 +899,7 @@ export function renderLogin(flash = {}, showRegisterLink = false) {
         <link rel="stylesheet" href="/assets/css/login-9.css" />
         <link href="/assets/css/auth-customize.css" rel="stylesheet" />
         <title>Login — m-loot POS</title>
+        ${FAVICON_TAGS}
         <style>body { background: #070b0f !important; height: auto !important; min-height: 100vh; }</style>
         ${AUTH_LIVE_BG_CSS}
     </head>
@@ -950,11 +954,7 @@ export function renderLogin(flash = {}, showRegisterLink = false) {
                                         </div>
                                     </div>
                                 </form>
-                                ${
-                                  showRegisterLink
-                                    ? `<div class="row"><div class="col-12"><div class="d-flex justify-content-md-end mt-4"><p class="m-0 text-secondary text-center small">First time setup? <a href="/register" class="link-primary text-decoration-none">Create Admin Account</a></p></div></div></div>`
-                                    : ""
-                                }
+                                <div class="row"><div class="col-12"><div class="d-flex justify-content-md-end mt-4"><p class="m-0 text-secondary text-center small">${showRegisterLink ? `First time setup? <a href="/register" class="link-primary text-decoration-none fw-semibold">Create Admin Account</a>` : `Don't have an account? <a href="/register" class="link-primary text-decoration-none fw-semibold">Register</a>`}</p></div></div></div>
                             </div>
                         </div>
                     </div>
@@ -1011,6 +1011,7 @@ export function renderRegister({ cashiers, page, totalPages, adminTotal = 0, use
         <link rel="stylesheet" href="/assets/css/registration-9.css" />
         <link href="/assets/css/auth-customize.css" rel="stylesheet" />
         <title>Add User — m-loot POS</title>
+        ${FAVICON_TAGS}
         <style>
             body { background: #070b0f !important; height: auto !important; min-height: 100vh; }
             .reg-logo { max-width: 320px !important; width: 100% !important; }
